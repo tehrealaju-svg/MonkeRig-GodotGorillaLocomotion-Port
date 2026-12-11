@@ -1,0 +1,274 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="PackedScene" path="res://player/monke_player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://statue.tscn" id="2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+
+[sub_resource type="StandardMaterial3D" id="mat_grass"]
+albedo_color = Color(0.36, 0.62, 0.28, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.55, 0.36, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.55, 0.56, 0.6, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_crate"]
+albedo_color = Color(0.78, 0.58, 0.3, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_leaf"]
+albedo_color = Color(0.2, 0.52, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_ice"]
+albedo_color = Color(0.7, 0.88, 0.97, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="box_40_1_40_s"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="box_40_1_40_grass"]
+material = SubResource("mat_grass")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="box_1_0p5_1_s"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="box_1_0p5_1_crate"]
+material = SubResource("mat_crate")
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="box_1_1_1_s"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="box_1_1_1_crate"]
+material = SubResource("mat_crate")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="box_1p2_1p8_1p2_s"]
+size = Vector3(1.2, 1.8, 1.2)
+
+[sub_resource type="BoxMesh" id="box_1p2_1p8_1p2_crate"]
+material = SubResource("mat_crate")
+size = Vector3(1.2, 1.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="box_3_0p3_2p4_s"]
+size = Vector3(3, 0.3, 2.4)
+
+[sub_resource type="BoxMesh" id="box_3_0p3_2p4_wood"]
+material = SubResource("mat_wood")
+size = Vector3(3, 0.3, 2.4)
+
+[sub_resource type="BoxShape3D" id="box_0p4_3_5_s"]
+size = Vector3(0.4, 3, 5)
+
+[sub_resource type="BoxMesh" id="box_0p4_3_5_stone"]
+material = SubResource("mat_stone")
+size = Vector3(0.4, 3, 5)
+
+[sub_resource type="BoxShape3D" id="box_6_5_0p5_s"]
+size = Vector3(6, 5, 0.5)
+
+[sub_resource type="BoxMesh" id="box_6_5_0p5_stone"]
+material = SubResource("mat_stone")
+size = Vector3(6, 5, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_6_0p3_1p7_s"]
+size = Vector3(6, 0.3, 1.7)
+
+[sub_resource type="BoxMesh" id="box_6_0p3_1p7_wood"]
+material = SubResource("mat_wood")
+size = Vector3(6, 0.3, 1.7)
+
+[sub_resource type="BoxShape3D" id="box_5_0p04_5_s"]
+size = Vector3(5, 0.04, 5)
+
+[sub_resource type="BoxMesh" id="box_5_0p04_5_ice"]
+material = SubResource("mat_ice")
+size = Vector3(5, 0.04, 5)
+
+[sub_resource type="BoxShape3D" id="box_0p7_4_0p7_s"]
+size = Vector3(0.7, 4, 0.7)
+
+[sub_resource type="BoxMesh" id="box_0p7_4_0p7_wood"]
+material = SubResource("mat_wood")
+size = Vector3(0.7, 4, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_1p6_0p25_0p3_s"]
+size = Vector3(1.6, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="box_1p6_0p25_0p3_wood"]
+material = SubResource("mat_wood")
+size = Vector3(1.6, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_3_0p9_3_s"]
+size = Vector3(3, 0.9, 3)
+
+[sub_resource type="BoxMesh" id="box_3_0p9_3_leaf"]
+material = SubResource("mat_leaf")
+size = Vector3(3, 0.9, 3)
+
+[sub_resource type="BoxShape3D" id="box_1p8_0p8_1p8_s"]
+size = Vector3(1.8, 0.8, 1.8)
+
+[sub_resource type="BoxMesh" id="box_1p8_0p8_1p8_leaf"]
+material = SubResource("mat_leaf")
+size = Vector3(1.8, 0.8, 1.8)
+
+[node name="Main" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86603, -0.38302, 0.32139, 0, 0.64279, 0.76604, -0.5, -0.66341, 0.55667, 0, 8, 0)
+light_energy = 0.9
+
+[node name="MonkePlayer" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Statue" parent="." instance=ExtResource("2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.9, 0, -2)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, -0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("box_40_1_40_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("box_40_1_40_grass")
+
+[node name="Crate1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -2.2, 0.25, -3)
+
+[node name="Shape" type="CollisionShape3D" parent="Crate1"]
+shape = SubResource("box_1_0p5_1_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crate1"]
+mesh = SubResource("box_1_0p5_1_crate")
+
+[node name="Crate2" type="StaticBody3D" parent="."]
+transform = Transform3D(0.96593, 0, 0.25882, 0, 1, 0, -0.25882, 0, 0.96593, -3.3, 0.5, -3.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Crate2"]
+shape = SubResource("box_1_1_1_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crate2"]
+mesh = SubResource("box_1_1_1_crate")
+
+[node name="Crate3" type="StaticBody3D" parent="."]
+transform = Transform3D(0.86603, 0, 0.50000, 0, 1, 0, -0.50000, 0, 0.86603, -4.4, 0.9, -4.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Crate3"]
+shape = SubResource("box_1p2_1p8_1p2_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crate3"]
+mesh = SubResource("box_1p2_1p8_1p2_crate")
+
+[node name="Platform" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -4.4, 2.6, -7.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Platform"]
+shape = SubResource("box_3_0p3_2p4_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Platform"]
+mesh = SubResource("box_3_0p3_2p4_wood")
+
+[node name="WallLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 3, 1.5, -5)
+
+[node name="Shape" type="CollisionShape3D" parent="WallLeft"]
+shape = SubResource("box_0p4_3_5_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallLeft"]
+mesh = SubResource("box_0p4_3_5_stone")
+
+[node name="WallRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 5.4, 1.5, -5)
+
+[node name="Shape" type="CollisionShape3D" parent="WallRight"]
+shape = SubResource("box_0p4_3_5_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallRight"]
+mesh = SubResource("box_0p4_3_5_stone")
+
+[node name="TallWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 2.5, -11)
+
+[node name="Shape" type="CollisionShape3D" parent="TallWall"]
+shape = SubResource("box_6_5_0p5_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="TallWall"]
+mesh = SubResource("box_6_5_0p5_stone")
+
+[node name="Ledge" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 5.15, -11.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Ledge"]
+shape = SubResource("box_6_0p3_1p7_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ledge"]
+mesh = SubResource("box_6_0p3_1p7_wood")
+
+[node name="IcePatch" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 5, 0.01, 3)
+metadata/surface = "ice"
+
+[node name="Shape" type="CollisionShape3D" parent="IcePatch"]
+shape = SubResource("box_5_0p04_5_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="IcePatch"]
+mesh = SubResource("box_5_0p04_5_ice")
+
+[node name="Tree" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 2)
+
+[node name="Trunk" type="StaticBody3D" parent="Tree"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 2, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Tree/Trunk"]
+shape = SubResource("box_0p7_4_0p7_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree/Trunk"]
+mesh = SubResource("box_0p7_4_0p7_wood")
+
+[node name="Branch" type="StaticBody3D" parent="Tree"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1.1, 2.4, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Tree/Branch"]
+shape = SubResource("box_1p6_0p25_0p3_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree/Branch"]
+mesh = SubResource("box_1p6_0p25_0p3_wood")
+
+[node name="LeavesLow" type="StaticBody3D" parent="Tree"]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 0, 4.3, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Tree/LeavesLow"]
+shape = SubResource("box_3_0p9_3_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree/LeavesLow"]
+mesh = SubResource("box_3_0p9_3_leaf")
+
+[node name="LeavesTop" type="StaticBody3D" parent="Tree"]
+transform = Transform3D(0.70711, 0, 0.70711, 0, 1, 0, -0.70711, 0, 0.70711, 0, 5.1, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Tree/LeavesTop"]
+shape = SubResource("box_1p8_0p8_1p8_s")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree/LeavesTop"]
+mesh = SubResource("box_1p8_0p8_1p8_leaf")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://player/monke_avatar.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cxsmr74xqasy6" path="res://assets/models/monke.glb" id="2"]
+
+[node name="MonkeAvatar" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.1753, 0, 0, 0, 0.1753, 0, 0, 0, 0.1753, 0, 0, 0)
