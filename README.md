@@ -1,5 +1,7 @@
 # MonkeRig-GodotGorillaLocomotion-Port
 
+![The monke on the spawn floor](docs/screenshot.png)
+
 A starter project for making your own gorilla-movement VR monke game in **Godot 4.7**.
 You get the monke, the arm-swinging movement and a small test map. Everything else is yours to build.
 
